@@ -6,6 +6,8 @@ A Conn3x circuit that gives a MikroTik RouterOS 7 router the settings you'd othe
 
 It talks to the router's REST API through the [terraform-routeros/routeros](https://registry.opentofu.org/providers/terraform-routeros/routeros) provider. Nothing is installed on the router, and the passwords you give it never land in state.
 
+**Experimental.** Tested on MikroTik CHR 7.25.1, virtual, not hardware, through a community OpenTofu provider. See [Tested on](#tested-on), and try it on a lab device first.
+
 ## Usage
 
 ```hcl
@@ -48,7 +50,7 @@ provider "routeros" {
 }
 
 module "router" {
-  source = "github.com/conn3xorg/circuit-routeros-baseline?ref=v0.1.0"
+  source = "github.com/conn3xorg/circuit-routeros-baseline?ref=v0.1.1"
 
   rest_url      = "https://192.0.2.1"
   rest_password = var.admin_password
